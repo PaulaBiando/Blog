@@ -1,3 +1,7 @@
+<div align="center">
+<img src="./assets/Journal Homepage.png" alt="Paula Biando Blog Header" width="100%" />
+</div>
+
 # 📖 Paula Biando — The Journal
 
 A modern, full-featured blog platform built with **React**, **TypeScript**, **Firebase**, and **Vite**. Features a clean editorial aesthetic, admin dashboard, real-time data, and Firebase Hosting deployment.
@@ -11,6 +15,11 @@ A modern, full-featured blog platform built with **React**, **TypeScript**, **Fi
 - 📝 **Create, edit & delete posts** — Full CRUD with Markdown support
 - 🔐 **Firebase Authentication** — Secure login with admin role
 - 💬 **Comments** — Readers can leave responses on posts
+
+<div align="center">
+<img src="./assets/Admin Dashboard.png" alt="Admin Dashboard" width="80%" />
+</div>
+
 - 🔍 **Search** — Filter posts by title or category
 - 📊 **Admin Dashboard** — Manage all content from one place
 - ☁️ **Firebase Realtime Database** — Live data, no server required
