@@ -25,6 +25,41 @@ A modern, full-featured blog platform built with **React**, **TypeScript**, **Fi
 - ☁️ **Firebase Realtime Database** — Live data, no server required
 - 🚀 **Firebase Hosting** — Deployed as a static SPA
 
+### 📸 UI Screenshots
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/Journal Homepage.png" alt="Home Page" width="100%" />
+      <br /><em>Journal Homepage</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/Admin Dashboard.png" alt="Admin Dashboard" width="100%" />
+      <br /><em>Admin Dashboard</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/Create Post.png" alt="Create Post" width="100%" />
+      <br /><em>Create New Post</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/Edit and Delete.png" alt="Edit and Delete" width="100%" />
+      <br /><em>Post Management</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/Responses.png" alt="Comments" width="100%" />
+      <br /><em>Reader Responses</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/Search.png" alt="Search" width="100%" />
+      <br /><em>Instant Search</em>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 🛠 Tech Stack
