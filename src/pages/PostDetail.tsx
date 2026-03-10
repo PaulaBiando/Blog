@@ -4,24 +4,9 @@ import { format } from 'date-fns';
 import { motion } from 'motion/react';
 import { ArrowLeft, Calendar, Tag, User, MessageSquare } from 'lucide-react';
 import Markdown from 'react-markdown';
+import { getPost, getComments, addComment, type Post, type Comment } from '../lib/postsService';
 
-interface Post {
-  id: number;
-  title: string;
-  author: string;
-  content: string;
-  category: string;
-  created_at: string;
-  updated_at: string;
-  image_url?: string;
-}
 
-interface Comment {
-  id: number;
-  author: string;
-  content: string;
-  created_at: string;
-}
 
 export default function PostDetail() {
   const { id } = useParams();
@@ -43,16 +28,11 @@ export default function PostDetail() {
   const fetchPostAndComments = async () => {
     try {
       setLoading(true);
-      const [postRes, commentsRes] = await Promise.all([
-        fetch(`/api/posts/${id}`),
-        fetch(`/api/posts/${id}/comments`)
+      const [postData, commentsData] = await Promise.all([
+        getPost(id!),
+        getComments(id!),
       ]);
-
-      if (!postRes.ok) throw new Error('Post not found');
-      
-      const postData = await postRes.json();
-      const commentsData = await commentsRes.json();
-      
+      if (!postData) throw new Error('Post not found');
       setPost(postData);
       setComments(commentsData);
     } catch (err: any) {
@@ -68,25 +48,9 @@ export default function PostDetail() {
 
     setSubmittingComment(true);
     try {
-      const response = await fetch(`/api/posts/${id}/comments`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          author: commentAuthor,
-          content: commentContent,
-        }),
-      });
-
-      if (!response.ok) throw new Error('Failed to add comment');
-      
-      // Refresh comments
-      const commentsRes = await fetch(`/api/posts/${id}/comments`);
-      const commentsData = await commentsRes.json();
-      setComments(commentsData);
-      
-      // Reset form
+      await addComment(id!, { author: commentAuthor, content: commentContent });
+      const updatedComments = await getComments(id!);
+      setComments(updatedComments);
       setCommentAuthor('');
       setCommentContent('');
     } catch (err: any) {

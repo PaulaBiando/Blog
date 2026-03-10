@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Save, ArrowLeft, Image as ImageIcon } from 'lucide-react';
+import { getPost, updatePost } from '../lib/postsService';
 
 export default function EditPost() {
   const { id } = useParams();
@@ -22,9 +23,8 @@ export default function EditPost() {
 
   const fetchPost = async () => {
     try {
-      const response = await fetch(`/api/posts/${id}`);
-      if (!response.ok) throw new Error('Failed to fetch post');
-      const data = await response.json();
+      const data = await getPost(id!);
+      if (!data) throw new Error('Post not found');
       setFormData({
         title: data.title,
         category: data.category,
@@ -49,19 +49,12 @@ export default function EditPost() {
     setError('');
 
     try {
-      const response = await fetch(`/api/posts/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      await updatePost(id!, {
+        title: formData.title,
+        category: formData.category,
+        content: formData.content,
+        image_url: formData.image_url || undefined,
       });
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Failed to update post');
-      }
-
       navigate(`/post/${id}`);
     } catch (err: any) {
       setError(err.message);

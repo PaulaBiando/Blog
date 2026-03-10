@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Send, ArrowLeft, Image as ImageIcon } from 'lucide-react';
+import { createPost } from '../lib/postsService';
 
 export default function CreatePost() {
   const navigate = useNavigate();
@@ -26,20 +27,13 @@ export default function CreatePost() {
     setError('');
 
     try {
-      const response = await fetch('/api/posts', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      const newPost = await createPost({
+        title: formData.title,
+        author: formData.author,
+        category: formData.category,
+        content: formData.content,
+        image_url: formData.image_url || undefined,
       });
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Failed to create post');
-      }
-
-      const newPost = await response.json();
       navigate(`/post/${newPost.id}`);
     } catch (err: any) {
       setError(err.message);

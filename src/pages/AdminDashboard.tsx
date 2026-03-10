@@ -3,15 +3,9 @@ import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { motion } from 'motion/react';
 import { Edit, Trash2, Plus, Search, Calendar, Tag } from 'lucide-react';
+import { getAllPosts, deletePost, type Post } from '../lib/postsService';
 
-interface Post {
-  id: number;
-  title: string;
-  author: string;
-  category: string;
-  created_at: string;
-  image_url?: string;
-}
+
 
 export default function AdminDashboard() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -25,10 +19,7 @@ export default function AdminDashboard() {
   const fetchPosts = async () => {
     try {
       setLoading(true);
-      const url = searchQuery ? `/api/posts?search=${encodeURIComponent(searchQuery)}` : '/api/posts';
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('Failed to fetch posts');
-      const data = await response.json();
+      const data = await getAllPosts(searchQuery || undefined);
       setPosts(data);
     } catch (error) {
       console.error('Error fetching posts:', error);
@@ -37,19 +28,13 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id: string) => {
     if (!window.confirm('Are you sure you want to delete this post? This action cannot be undone.')) {
       return;
     }
 
     try {
-      const response = await fetch(`/api/posts/${id}`, {
-        method: 'DELETE',
-      });
-
-      if (!response.ok) throw new Error('Failed to delete post');
-      
-      // Refresh posts list
+      await deletePost(id);
       fetchPosts();
     } catch (err: any) {
       alert(err.message);

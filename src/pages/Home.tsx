@@ -4,16 +4,9 @@ import { format } from 'date-fns';
 import { Search, ChevronRight, User, Calendar, Tag } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useAuth } from '../contexts/AuthContext';
+import { getAllPosts, type Post } from '../lib/postsService';
 
-interface Post {
-  id: number;
-  title: string;
-  author: string;
-  content: string;
-  category: string;
-  created_at: string;
-  image_url?: string;
-}
+
 
 export default function Home() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -28,10 +21,7 @@ export default function Home() {
   const fetchPosts = async () => {
     try {
       setLoading(true);
-      const url = searchQuery ? `/api/posts?search=${encodeURIComponent(searchQuery)}` : '/api/posts';
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('Failed to fetch posts');
-      const data = await response.json();
+      const data = await getAllPosts(searchQuery || undefined);
       setPosts(data);
     } catch (error) {
       console.error('Error fetching posts:', error);
